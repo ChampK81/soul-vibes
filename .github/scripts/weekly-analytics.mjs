@@ -24,6 +24,9 @@ const DAY = 24 * 60 * 60 * 1000;
 const now = new Date();
 const weekStart = new Date(now - 7 * DAY);
 const prevStart = new Date(now - 14 * DAY);
+// Tracking went live Nov 26 2026; a comparison week that starts before that is incomplete.
+const TRACKING_START = new Date("2026-11-26T23:00:00Z");
+const comparable = prevStart >= TRACKING_START;
 
 function query({ since, until, groupBy, unique, limit = 10 }) {
   const args = ["metrics", METRIC, "-p", PROJECT, "--scope", SCOPE,
@@ -60,7 +63,7 @@ const SOURCE_NAMES = {
   "instagram.com": "Instagram", "l.instagram.com": "Instagram", "www.instagram.com": "Instagram",
   "facebook.com": "Facebook", "l.facebook.com": "Facebook", "m.facebook.com": "Facebook", "lm.facebook.com": "Facebook",
   "www.google.com": "Google", "google.com": "Google", "www.google.ca": "Google",
-  "www.bing.com": "Bing", "linktr.ee": "Linktree",
+  "www.bing.com": "Bing", "bing.com": "Bing", "linktr.ee": "Linktree",
 };
 const DEVICE_NAMES = { mobile: "Phone", desktop: "Computer", tablet: "Tablet" };
 
@@ -76,6 +79,7 @@ function friendly(rows, names) {
 }
 
 function change(cur, prev) {
+  if (!comparable) return "first full week of tracking";
   if (!prev) return cur ? "new this week" : "";
   const pct = Math.round(((cur - prev) / prev) * 100);
   if (pct === 0) return "same as last week";
