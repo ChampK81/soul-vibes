@@ -28,7 +28,7 @@ const prevStart = new Date(now - 14 * DAY);
 const TRACKING_START = new Date("2026-11-26T23:00:00Z");
 const comparable = prevStart >= TRACKING_START;
 
-function query({ since, until, groupBy, unique, limit = 10 }) {
+async function query({ since, until, groupBy, unique, limit = 10 }) {
   const args = ["metrics", METRIC, "-p", PROJECT, "--scope", SCOPE,
     "--since", since.toISOString(), "--until", until.toISOString(), "--format", "json"];
   if (unique) args.push("-a", "unique/visitor_id");
@@ -40,6 +40,13 @@ function query({ since, until, groupBy, unique, limit = 10 }) {
     out = execFileSync("vercel", args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
   } catch (err) {
     console.error(`Vercel query failed: ${(err.stderr || err.stdout || "").trim()}`);
+    // Ask the API directly so the log shows whether the token itself is accepted (never prints the token).
+    for (const path of ["/v2/user", "/v2/teams?limit=5"]) {
+      const r = await fetch(`https://api.vercel.com${path}`, { headers: { Authorization: `Bearer ${process.env.VERCEL_TOKEN}` } });
+      const body = await r.json().catch(() => ({}));
+      const detail = body.error ? `${body.error.code}: ${body.error.message}` : path.startsWith("/v2/teams") ? (body.teams || []).map((t) => t.slug).join(", ") : body.user?.username;
+      console.error(`Token check ${path}: ${r.status} ${detail}`);
+    }
     process.exit(1);
   }
   const rows = JSON.parse(out.slice(out.indexOf("{"))).summary || [];
@@ -49,13 +56,13 @@ function query({ since, until, groupBy, unique, limit = 10 }) {
 
 const total = (rows) => rows.reduce((n, r) => n + r.value, 0);
 
-const views = total(query({ since: weekStart, until: now }));
-const visitors = total(query({ since: weekStart, until: now, unique: true }));
-const prevViews = total(query({ since: prevStart, until: weekStart }));
-const prevVisitors = total(query({ since: prevStart, until: weekStart, unique: true }));
-const pages = query({ since: weekStart, until: now, groupBy: "request_path", limit: 8 });
-const sources = query({ since: weekStart, until: now, groupBy: "referrer_hostname", limit: 6 });
-const devices = query({ since: weekStart, until: now, groupBy: "device_type", limit: 4 });
+const views = total(await query({ since: weekStart, until: now }));
+const visitors = total(await query({ since: weekStart, until: now, unique: true }));
+const prevViews = total(await query({ since: prevStart, until: weekStart }));
+const prevVisitors = total(await query({ since: prevStart, until: weekStart, unique: true }));
+const pages = await query({ since: weekStart, until: now, groupBy: "request_path", limit: 8 });
+const sources = await query({ since: weekStart, until: now, groupBy: "referrer_hostname", limit: 6 });
+const devices = await query({ since: weekStart, until: now, groupBy: "device_type", limit: 4 });
 
 const PAGE_NAMES = {
   "/": "Home", "/index": "Home", "/index.html": "Home",
