@@ -35,7 +35,13 @@ function query({ since, until, groupBy, unique, limit = 10 }) {
   if (groupBy) args.push("--group-by", groupBy, "--limit", String(limit));
   if (process.env.VERCEL_TOKEN) args.push("--token", process.env.VERCEL_TOKEN);
   if (process.env.VERCEL_GLOBAL_CONFIG) args.push("--global-config", process.env.VERCEL_GLOBAL_CONFIG);
-  const out = execFileSync("vercel", args, { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+  let out;
+  try {
+    out = execFileSync("vercel", args, { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+  } catch (err) {
+    console.error(`Vercel query failed: ${(err.stderr || err.stdout || "").trim()}`);
+    process.exit(1);
+  }
   const rows = JSON.parse(out.slice(out.indexOf("{"))).summary || [];
   const key = unique ? "vercel_analytics_pageview_count_unique_visitor_id" : "vercel_analytics_pageview_count_sum";
   return rows.map((r) => ({ name: groupBy ? r[groupBy] : null, value: r[key] || 0 }));
