@@ -1,11 +1,13 @@
 # Emails Kayley a weekly website stats summary.
-# Fridays 15:00 UTC = 8am Alberta time in winter (9am in summer).
+# GitHub often starts scheduled jobs hours late on quiet repos (7+ hours seen), so this is
+# set for the middle of the night: Fridays 09:17 UTC = 2:17am Alberta (3:17am in summer).
+# The email is waiting by morning even when GitHub runs it late.
 # "Run workflow" on the Actions tab sends one right away (for testing).
 name: Weekly website stats email
 
 on:
   schedule:
-    - cron: "0 15 * * 5"
+    - cron: "17 9 * * 5"
   workflow_dispatch:
 
 jobs:
