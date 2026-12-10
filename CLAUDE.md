@@ -125,6 +125,11 @@ Key classes: `.container`, `.narrow`, `.split`, `.three-col`, `.hero`, `.image-b
 - **Change a price:** search the price in `work-with-me.html` (`.price-tag` spans + card
   highlight boxes).
 - **Add an image:** drop the file in `images/`, reference as `src="images/name.jpg"`.
+  Keep photos under ~2400px wide and a few hundred KB (big photos cause a slow, purple-flash load).
+  `vercel.json` lets browsers cache `images/` for a week, so to REPLACE an image use a new
+  filename, or visitors may keep seeing the old one for up to 7 days. Each page's background
+  photo also has a `<link rel="preload">` in its head and a matching average `background-color`
+  on `body::before`; update both if you change a page's photo.
 - **External-link button:** `<a class="btn btn-primary" href="https://..." target="_blank" rel="noopener">Register</a>`
 
 ## Git workflow
