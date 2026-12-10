@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Soul Vibes Yoga Therapy | Yoga for the Mind</title>
+  <title>Soul Vibes | Trauma-Informed Yoga Therapy for ADHD and Nervous System Regulation</title>
   <meta name="description" content="Trauma-informed, body-based nervous system work for people who stay switched on long after the reason has passed. In person in Alberta, virtual across Canada." />
   <meta name="google-site-verification" content="-95REZkLaBt2-n-Yse_ydJf1DCLOORfjf834xOL4SEY" />
   <link rel="canonical" href="https://www.soulvibes.ca/" />
@@ -69,6 +69,123 @@
     .hero-grid { gap: 0.9rem; }
     .hero-grid h1, .hero-grid h2, .hero-grid p { text-shadow: 0 1px 3px rgba(0,0,0,0.45); }
     .hero-grid .lead { font-size: 1.15rem; line-height: 1.7; max-width: 62ch; margin: 0 auto; }
+
+    /* "A few different names" list: stays a scannable list inside the centred hero */
+    .names-list {
+      list-style: none;
+      margin: 0 auto;
+      padding: 1.1rem 1.4rem;
+      text-align: left;
+      max-width: 34rem;
+      background: rgba(20,10,30,0.55);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 16px;
+    }
+    .names-list li {
+      position: relative;
+      padding-left: 1.3rem;
+      margin: 0.35rem 0;
+      font-size: 1.08rem;
+      line-height: 1.5;
+      color: var(--text);
+    }
+    .names-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.62em;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+
+    /* Pull quote: other people's words, not Kayley's voice, so it must look different */
+    .pull-quote {
+      margin: 1rem auto 0;
+      max-width: 34rem;
+      padding: 1.4rem 1.2rem 1.2rem;
+      border-top: 1px solid rgba(183,155,114,0.6);
+      border-bottom: 1px solid rgba(183,155,114,0.6);
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 1.35rem;
+      line-height: 1.5;
+      color: #e3cfa9;
+    }
+    .pull-quote::before {
+      content: "\201C";
+      display: block;
+      font-size: 3rem;
+      line-height: 0.6;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+    .pull-quote p { margin: 0; }
+
+    .practice-panel { max-width: 760px; margin: 0 auto; }
+    .practice-panel p { margin: 0 0 1em; }
+    .practice-panel p:last-child { margin-bottom: 0; }
+
+    /* What's running: cream cards with navy buttons on a navy band (cream edge so it holds on purple) */
+    .running-band {
+      background: #1d2340;
+      border: 1px solid rgba(245,240,235,0.55);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 2rem 1.5rem 2.2rem;
+    }
+    .running-band h2 { text-align: center; color: var(--text); margin-bottom: 1.5rem; }
+    .running-cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+      align-items: stretch;
+    }
+    .run-card {
+      display: flex;
+      flex-direction: column;
+      background: #f5efe6;
+      color: #2b2326;
+      border-radius: 18px;
+      padding: 1.5rem 1.35rem;
+    }
+    .run-card h3 {
+      font-family: Georgia, serif;
+      font-size: 1.4rem;
+      color: #1d2340;
+      margin: 0 0 0.5rem;
+    }
+    .run-logistics {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #5a4a3a;
+      margin: 0 0 0.9rem;
+    }
+    .run-body { font-size: 0.98rem; line-height: 1.6; margin: 0 0 1.2rem; flex: 1; }
+    .run-price {
+      font-family: Georgia, serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #1d2340;
+      margin: 0 0 0.8rem;
+    }
+    .run-btn {
+      background: #1d2340;
+      color: #f5efe6;
+      width: 100%;
+    }
+    .run-btn:hover { background: #2a3258; transform: translateY(-1px); }
+    /* Wired for More leads: heavier frame, larger name */
+    .run-card--feature {
+      border: 3px solid var(--gold);
+      box-shadow: 0 14px 34px rgba(0,0,0,0.35);
+    }
+    .run-card--feature h3 { font-size: 1.7rem; }
+    @media (max-width: 980px) {
+      .running-cards { grid-template-columns: 1fr; }
+      .running-band { padding: 1.6rem 1rem 1.8rem; }
+    }
   </style>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -98,11 +215,21 @@
       <div class="container hero-grid">
         <h1>Your body hasn&rsquo;t gotten the message that it&rsquo;s over.</h1>
         <p class="lead" style="color: #c9d6c6; font-size: 1.3rem; margin: -0.2rem 0 0.4rem; text-shadow: none;"><em>Even when you know it is.</em></p>
+        <p class="lead">That has a few different names.</p>
+        <ul class="names-list">
+          <li>ADHD, diagnosed</li>
+          <li>ADHD you suspect but have not been assessed for, or are waiting to be</li>
+          <li>Trauma, recent or long behind you</li>
+          <li>Burnout that rest has not touched</li>
+          <li>No name for it at all, and a strong sense that something runs differently</li>
+        </ul>
+        <p class="lead">Underneath every one of them is the same thing. A nervous system that learned to stay switched on, because staying switched on worked.</p>
         <p class="lead">You function. That has never been the problem. You are the one who handles it, who gets asked because you always say yes.</p>
-        <p class="lead">It is everything around the edges. Thoughts that arrive uninvited and will not leave. Lying awake exhausted. A feeling that something is off that you cannot point to or explain to anyone. The sense that you are built differently from everyone around you, and that if you described it properly nobody would know what you meant.</p>
+        <p class="lead">It&rsquo;s everything around the edges. Thoughts that arrive uninvited and won&rsquo;t leave. Lying awake exhausted. Sitting where you can see the door. You&rsquo;ll do the long shift and the hard thing without blinking, and it&rsquo;s the four minutes of sitting still that take you apart.</p>
         <p class="lead">Maybe it feels like you have the map in hand but you still don&rsquo;t quite know how to reach the destination.</p>
-        <p class="lead">That is not weakness and it is not a failure of effort. It is a nervous system that learned to stay switched on, because staying switched on worked.</p>
-        <p class="lead">You will do the hard thing. The physical thing, the long shift, the task nobody else wants. It is the four minutes of sitting still that take you apart, and almost everyone says so in the same words: <em>I can&rsquo;t do the slow stuff. I hate the part at the end where you just lie there.</em></p>
+        <blockquote class="pull-quote">
+          <p>I can&rsquo;t do the slow stuff. I hate the part at the end where you just lie there.</p>
+        </blockquote>
       </div>
     </section>
 
@@ -112,14 +239,51 @@
       </div>
     </div>
 
-    <div>
+    <section>
+      <div class="container">
+        <div class="panel practice-panel">
+          <p class="muted">You learn what your own system is doing, in your own body, while it is happening. The evidence shows up in you, so you never have to take anyone&rsquo;s word for it.</p>
+          <p class="muted">That is less abstract than it sounds. It is experiential, which only means you find it out rather than being told it. You might spend two minutes pressing your arms against a doorframe and then watching them float up on their own, with nothing from you telling them to. And then you might notice what else you are still pushing against that is not there anymore.</p>
+          <p class="muted">Every session is trauma-informed, which in practice means this: nobody is put on the spot, and nobody is asked to disclose anything. You can opt out of anything at any point without explaining yourself. It is choice-based and collaborative.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="whats-running">
+      <div class="container">
+        <div class="running-band">
+          <h2>What&rsquo;s running</h2>
+          <div class="running-cards">
+            <article class="run-card run-card--feature">
+              <h3>Wired for More</h3>
+              <p class="run-logistics">Four Sundays, January 17 to February 7. 90 minutes each. Eight people.</p>
+              <p class="run-body">The work after the steadying. Wanting something again, and clearing enough path that it can actually get to you. Not manifestation, not goal setting, not another vision board.</p>
+              <p class="run-price">$179</p>
+              <!-- TODO: Wired for More's own Acuity link (coming from Kayley) -->
+              <a class="btn run-btn" href="book.html">Book your spot</a>
+            </article>
+            <article class="run-card">
+              <h3>Runs Hot</h3>
+              <p class="run-logistics">Free. Tuesdays, 7:00 pm, online.</p>
+              <p class="run-body">The weekly one. An hour of practice for a system that learned to stay switched on. Come once, come every week, come with your camera off.</p>
+              <!-- TODO: Runs Hot's own Acuity link (coming from Kayley) -->
+              <a class="btn run-btn" href="book.html">Book a class</a>
+            </article>
+            <article class="run-card">
+              <h3>Friday Reset</h3>
+              <p class="run-logistics">Free. Fridays, 9:30 am, 45 minutes, online.</p>
+              <p class="run-body">For whatever your weekend asks of you. Seated throughout, so you can do it from a chair in whatever you are already wearing.</p>
+              <a class="btn run-btn" href="book.html">Book a class</a>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
 
     <section>
       <div class="container split limbs-split">
         <div class="panel center">
-          <p class="muted">You learn what your own system is doing, in your own body, while it is happening. The practices are built to be self-verifying. The evidence shows up in your body, so you never have to take anyone&rsquo;s word for it.</p>
-          <p class="muted">Every session is built around choice and pacing. Nobody is put on the spot, nobody is asked to disclose anything, and you can opt out of anything at any point without explaining yourself. You can take part seated, in a chair, on the floor, or standing, eyes open or closed, whatever lets you stay present.</p>
-          <p class="muted">What changes a nervous system is repetition, not intensity. Yoga in the West has come to mean the postures, which are one limb of eight. The others are breath, attention, rest, ethics, and the turning inward that the postures were only ever meant to prepare you for. This work draws on the whole of it, because that is where the rewiring happens, and because movement on its own was never the point.</p>
+          <p class="muted">What changes a nervous system is repetition, not intensity. Yoga in the West came to mean the postures, which are one limb of eight. The rest is around breath, attention, rest, ethics and the turning inward the postures were only ever meant to prepare you for. That is where the rewiring happens.</p>
           <div class="button-row center" style="margin-top:1.5rem;">
             <a class="btn btn-primary" href="work-with-me.html">Explore ways to work together</a>
             <a class="btn btn-ghost" href="about.html">About Soul Vibes</a>
@@ -130,8 +294,6 @@
         </a>
       </div>
     </section>
-
-    </div><!-- end lower bg wrapper -->
 
   </main>
 
