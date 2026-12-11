@@ -167,17 +167,39 @@
       border-radius: 12px;
       margin: 0 0 1rem;
     }
-    .run-foot { margin-top: auto; }
     .visually-hidden {
       position: absolute; width: 1px; height: 1px; overflow: hidden;
       clip: rect(0 0 0 0); white-space: nowrap;
     }
-    .run-btn {
-      background: #1d2340;
-      color: #f5efe6;
-      width: 100%;
+    .run-list {
+      list-style: none;
+      margin: 0;
+      padding: 0 0.3rem;
     }
-    .run-btn:hover { background: #2a3258; transform: translateY(-1px); }
+    .run-list li {
+      position: relative;
+      padding-left: 1.2rem;
+      margin: 0.45rem 0;
+      font-size: 0.98rem;
+      line-height: 1.45;
+    }
+    .run-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0.55em;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+    }
+    .run-price {
+      font-family: Georgia, serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: #1d2340;
+      margin: 0.9rem 0.3rem 0;
+    }
     /* Wired for More leads: heavier frame, larger name */
     .run-card--feature {
       border: 3px solid var(--gold);
@@ -257,24 +279,34 @@
           <div class="running-cards">
             <article class="run-card run-card--feature">
               <h3 class="visually-hidden">Wired for More</h3>
-              <img class="run-poster" src="images/wired-for-more-poster.jpg" width="1080" height="1350" loading="lazy" alt="Wired for More with Kayley Champagne, Intern Yoga Therapist, CYT-500. You learned how to survive moment to moment. Maybe nobody taught you how to reach for more. Four Sundays online: January 17, 24, 31 and February 7, 2027, 10:00 to 11:30am MT. Includes four live 90-minute sessions, the Wired for More workbook, the Which Door questionnaire and a small group capped at 8. $179." />
-              <div class="run-foot">
-                <a class="btn run-btn" href="book.html">Book your spot</a>
-              </div>
+              <img class="run-poster" src="images/wired-for-more-poster.jpg" width="1080" height="1350" loading="lazy" alt="Wired for More poster: You learned how to survive moment to moment. Maybe nobody taught you how to reach for more. Four Sundays online with Kayley Champagne." />
+              <ul class="run-list">
+                <li>Regulation you have already done, and nothing after it</li>
+                <li>A want you only say out loud as a joke</li>
+                <li>Waiting for things to settle down first</li>
+                <li>Naming what everyone else needs and going blank on your own</li>
+              </ul>
+              <p class="run-price">$179</p>
             </article>
             <article class="run-card">
               <h3 class="visually-hidden">Runs Hot</h3>
-              <img class="run-poster" src="images/runs-hot-poster-7pm.jpg" width="1024" height="1536" loading="lazy" alt="Runs Hot: a weekly somatic class with Kayley Champagne, virtual and free. For brains that don't switch off. Simple practices rooted in grounding, awareness, nervous system regulation and rest. Camera on or off, no experience, equipment or flexibility required. Drop-in, Tuesdays 7:00 to 8:00pm MT." />
-              <div class="run-foot">
-                <a class="btn run-btn" href="book.html">Book a class</a>
-              </div>
+              <img class="run-poster" src="images/runs-hot-poster-7pm.jpg" width="1024" height="1536" loading="lazy" alt="Runs Hot poster: a weekly somatic class with Kayley Champagne, virtual and free. For brains that don&rsquo;t switch off." />
+              <ul class="run-list">
+                <li>A brain that will not stop at night</li>
+                <li>ADHD, diagnosed or suspected</li>
+                <li>Bracing for something you cannot name</li>
+                <li>Never done yoga and sure you would be bad at it</li>
+              </ul>
             </article>
             <article class="run-card">
               <h3 class="visually-hidden">Friday Reset</h3>
-              <img class="run-poster" src="images/friday-reset-poster.jpg" width="1080" height="1080" loading="lazy" alt="Friday Reset: for whatever your weekend asks of you. 45 minutes of movement, meditation and reflection to make the shift. Fridays, 9:30am MT, 45 minutes, free, online." />
-              <div class="run-foot">
-                <a class="btn run-btn" href="book.html">Book a class</a>
-              </div>
+              <img class="run-poster" src="images/friday-reset-poster.jpg" width="1080" height="1080" loading="lazy" alt="Friday Reset poster: for whatever your weekend asks of you. Movement, meditation and reflection, free and online." />
+              <ul class="run-list">
+                <li>Weekends that are a list, not a rest</li>
+                <li>Caregiving that does not stop on Saturday</li>
+                <li>Chair yoga, no floor work</li>
+                <li>Getting to Friday with nothing left</li>
+              </ul>
             </article>
           </div>
         </div>
