@@ -59,12 +59,14 @@
       background-size: cover;
       background-position: center;
     }
+    /* Home page sits tighter than the shared 4rem section spacing */
+    main > section { padding: 1.25rem 0; }
     .hero {
       background-image: none;
-      padding: 3rem 0 2rem;
+      padding: 3rem 0 1.25rem;
     }
     /* No banner photo: the page photo shows through, as on Work With Me */
-    .image-break { min-height: 0; padding: 4rem 1.5rem; }
+    .image-break { min-height: 0; padding: 1.75rem 1.5rem; }
     .image-break::before { background: none !important; }
     .hero-grid { gap: 0.9rem; }
     .hero-grid h1, .hero-grid h2, .hero-grid p { text-shadow: 0 1px 3px rgba(0,0,0,0.45); }
